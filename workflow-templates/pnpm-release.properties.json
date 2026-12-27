@@ -1,6 +1,6 @@
 {
-	"name": "pnpm release (changesets)",
-	"description": "Version and publish with changesets and npm trusted publishing, behind a publish gate. Save as release.yml.",
+	"name": "pnpm release (changesets, deprecated)",
+	"description": "Deprecated: see the organization .github readme for the replacement.",
 	"iconName": "octicon package",
 	"categories": ["TypeScript", "JavaScript"],
 	"filePatterns": ["pnpm-lock\\.yaml$"]

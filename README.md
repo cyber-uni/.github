@@ -14,7 +14,7 @@ The cyber-uni organization's settings repository:
 | Workflow | Does | Caller grants |
 | --- | --- | --- |
 | [`pnpm-verify.yml`](.github/workflows/pnpm-verify.yml) | Runs `pnpm verify` across an OS × Node matrix, installs Playwright browsers if the repo uses Playwright, uploads coverage to Codecov, and rolls up into one `all-checks` job. | `contents: read`, `id-token: write` |
-| [`pnpm-release.yml`](.github/workflows/pnpm-release.yml) | Runs the publish gate, then opens the changesets Version Packages PR or publishes to npm with trusted publishing. | `contents: write`, `pull-requests: write`, `id-token: write` |
+| [`pnpm-release.yml`](.github/workflows/pnpm-release.yml) | **Deprecated**, will be removed. Release with the [shared workflows](#releasing-a-package) in `repobuddy/.github` instead. | `contents: write`, `pull-requests: write`, `id-token: write` |
 | [`pnpm-deploy-pages.yml`](.github/workflows/pnpm-deploy-pages.yml) | Builds a static site and deploys it to GitHub Pages. Fails rather than deploy an empty directory. | `contents: read`, `pages: write`, `id-token: write` |
 
 Each workflow's inputs and their defaults are documented in its `workflow_call`
@@ -40,6 +40,15 @@ jobs:
     uses: cyber-uni/.github/.github/workflows/pnpm-verify.yml@v1
 ```
 
+Require **`verify / all-checks`** in the branch ruleset. The name is
+`<caller job id> / all-checks`, so it stays the same when the matrix changes.
+
+### Releasing a package
+
+`pnpm-release.yml` is **deprecated** and will be removed. Release with the shared
+workflows in [`repobuddy/.github`](https://github.com/repobuddy/.github), which also
+approve the held checks of the Version Packages pull request:
+
 ```yaml
 # .github/workflows/release.yml
 name: release
@@ -48,35 +57,47 @@ on:
     branches: [main]
 permissions: {}
 jobs:
+  publish-gate:
+    uses: repobuddy/.github/.github/workflows/pnpm-publish-gate.yml@v2
+    permissions:
+      contents: read
+    with:
+      # First-party packages that gate's built-in list lacks.
+      allowed-new-dependencies: |
+        @cyber-civitas/*
+        @cyber-uni/*
+        @spikyuni/*
+        cyber-agentkit
+        cyber-asana
+        cyber-figma
+        cyber-mux
+        cyber-sdd
+        cyber-truss
+        cyberfleet
+        cyberlegion
+        cynapse
+        research-workbench
+        universal-plugin
   release:
-    uses: cyber-uni/.github/.github/workflows/pnpm-release.yml@v1
+    needs: publish-gate
+    uses: repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2
     permissions:
       contents: write
       pull-requests: write
       id-token: write
+      actions: write
+    with:
+      node-version: lts/*
+      skip-playwright: true
 ```
 
-Require **`verify / all-checks`** in the branch ruleset. The name is
-`<caller job id> / all-checks`, so it stays the same when the matrix changes.
-
-### Releasing a package
-
-`pnpm-release.yml` uses no stored secret. Before the first release:
+It uses no stored secret. Before the first release:
 
 1. Use `@changesets/cli` v3, and give the root `package.json` `build`, `version`
-   (`changeset version`) and `release` (`changeset publish`) scripts. Other script
-   names are inputs.
+   (`changeset version`) and `release` (`changeset publish`) scripts.
 2. Register a trusted publisher at `npmjs.com/package/<name>/access` for every
    published package. Name the repository and the **caller's** workflow file,
-   `release.yml`, not `pnpm-release.yml`. Publishing fails with an auth error
-   until you do.
-
-The **publish gate** packs each package and compares it with the version on npm.
-It blocks a tarball that contains test files, env files, key material or repo
-metadata, and a new runtime dependency that is not first-party. Allow an expected
-dependency with the `allowed-new-dependencies` input. The first-party list is
-`FIRST_PARTY` in [publish-gate.mjs](.github/actions/publish-gate/publish-gate.mjs).
-The report is the job summary and the `publish-gate-report` artifact.
+   `release.yml`. Publishing fails with an auth error until you do.
 
 ## Versioning
 

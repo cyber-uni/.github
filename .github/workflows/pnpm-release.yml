@@ -1,4 +1,8 @@
 name: pnpm-release
+# DEPRECATED. Do not add callers; this file will be removed. Release with
+# `repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2`, behind
+# `repobuddy/.github/.github/workflows/pnpm-publish-gate.yml@v2`. README.md shows the caller.
+#
 # Versions and publishes a pnpm workspace with changesets, without long-lived secrets.
 #
 # - GitHub: the built-in GITHUB_TOKEN, no PAT. The Version Packages PR it opens
@@ -51,6 +55,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A job of its own, so the warning shows even when the gate blocks the release.
+  deprecated:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Deprecation warning
+        run: echo "::warning title=Deprecated workflow::cyber-uni/.github pnpm-release.yml is deprecated and will be removed. Release with repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2 behind pnpm-publish-gate.yml@v2. See https://github.com/cyber-uni/.github#releasing-a-package"
+
   # Runs on every push to the default branch, including the ones that only open or
   # update the Version Packages PR. It fails closed, and surfaces a bad tarball one
   # merge earlier.
