@@ -147,10 +147,12 @@ it is in place yet.
   off in this repository, so moderators need no write access here. *Done.*
 - **Organization discussion source:** `community`, set under
   **Settings → Discussions**. *Done.*
-- **Code scanning:** CodeQL default setup, enabled for all repositories at the
-  organization level. No workflow needed. *Not yet.*
-- **Private vulnerability reporting:** on for every repository, so the security
-  policy's **Report a vulnerability** button exists. *Not yet.*
+- **Code scanning:** CodeQL default setup, on for every public repository through the
+  organization's default security configuration, *GitHub recommended*. No workflow
+  needed. *Done.*
+- **Private vulnerability reporting:** on for every public repository through the
+  same configuration, so the security policy's **Report a vulnerability** button
+  exists. *Done.*
 - **Codecov:** the Codecov GitHub App installed on the organization. Uploads
   authenticate with OIDC. *Not yet.*
 - **Renovate:** the Renovate GitHub App installed on the organization. Each
