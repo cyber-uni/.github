@@ -144,10 +144,10 @@ the actions from `v1` too. A new major updates these refs in the same release.
 These settings live outside any file, so they are listed here. Each line says whether
 it is in place yet.
 
-- **Discussions:** on in [`community`](https://github.com/cyber-uni/community), so
-  moderators need no write access here. *Done.*
+- **Discussions:** on in [`community`](https://github.com/cyber-uni/community), and
+  off in this repository, so moderators need no write access here. *Done.*
 - **Organization discussion source:** `community`, set under
-  **Settings → Discussions**. Then turn Discussions off in this repository. *Not yet.*
+  **Settings → Discussions**. *Done.*
 - **Code scanning:** CodeQL default setup, enabled for all repositories at the
   organization level. No workflow needed. *Not yet.*
 - **Private vulnerability reporting:** on for every repository, so the security
