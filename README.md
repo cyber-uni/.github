@@ -14,7 +14,6 @@ The cyber-uni organization's settings repository:
 | Workflow | Does | Caller grants |
 | --- | --- | --- |
 | [`pnpm-verify.yml`](.github/workflows/pnpm-verify.yml) | Runs `pnpm verify` across an OS × Node matrix, installs Playwright browsers if the repo uses Playwright, uploads coverage to Codecov, and rolls up into one `all-checks` job. | `contents: read`, `id-token: write` |
-| [`pnpm-release.yml`](.github/workflows/pnpm-release.yml) | **Deprecated**, will be removed. Release with the [shared workflows](#releasing-a-package) in `repobuddy/.github` instead. | `contents: write`, `pull-requests: write`, `id-token: write` |
 | [`pnpm-deploy-pages.yml`](.github/workflows/pnpm-deploy-pages.yml) | Builds a static site and deploys it to GitHub Pages. Fails rather than deploy an empty directory. | `contents: read`, `pages: write`, `id-token: write` |
 
 Each workflow's inputs and their defaults are documented in its `workflow_call`
@@ -45,7 +44,7 @@ Require **`verify / all-checks`** in the branch ruleset. The name is
 
 ### Releasing a package
 
-`pnpm-release.yml` is **deprecated** and will be removed. Release with the shared
+Release with the shared
 workflows in [`repobuddy/.github`](https://github.com/repobuddy/.github), which also
 approve the held checks of the Version Packages pull request:
 
@@ -111,7 +110,7 @@ carries changes no one has released. A consumer on `@main` takes each one the
 moment it merges. This broke the release of every consumer of `repobuddy/.github`
 at once ([repobuddy/.github#43](https://github.com/repobuddy/.github/issues/43)).
 
-One tag covers the whole repository: all three workflows and both actions.
+One tag covers the whole repository: both workflows and the action.
 
 A change is breaking, and needs a new major, when a consumer that changes nothing
 would break:

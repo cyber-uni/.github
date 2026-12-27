@@ -1,7 +1,0 @@
-{
-	"name": "pnpm release (changesets, deprecated)",
-	"description": "Deprecated: see the organization .github readme for the replacement.",
-	"iconName": "octicon package",
-	"categories": ["TypeScript", "JavaScript"],
-	"filePatterns": ["pnpm-lock\\.yaml$"]
-}
