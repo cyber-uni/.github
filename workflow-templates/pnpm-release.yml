@@ -1,3 +1,4 @@
+# DEPRECATED. Use the release recipe in https://github.com/cyber-uni/.github#releasing-a-package instead.
 name: release
 on:
   push:
